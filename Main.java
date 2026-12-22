@@ -594,16 +594,15 @@ public class Main {
     }
 
     static String[] addFruits(Scanner scn) {
-        System.out.println("Add fruits section");
-        System.out.print("How many fruits are in your possesion: ");
-        int possessions = scn.nextInt();
-        String[] fruits = new String[possessions];
-        System.out.print("Fruit names: ");
-        for (int i = 0; i < fruits.length; i++) {
-            System.out.print(i + 1 + ": ");
-            fruits[i] = scn.next();
+        System.out.println("How many Items do u wish to add:");
+        int fruits = scn.nextInt();
+        System.out.println("Add fruits: ");
+        String[] items = new String[fruits];
+        for(int i = 0; i < items.length; i++){
+            System.out.printf("Item %d:", i+1);
+            items[i] = scn.next();
         }
-        return fruits;
+        return items;
     }
 
     static void showFruits(String[] fruits) {
@@ -613,28 +612,36 @@ public class Main {
     }
 
     static String longestFruit(String[] getLong) {
-        String longestFruit = getLong[0];
-        for (int i = 0; i < getLong.length; i++) {
-            if (getLong[i].length() > longestFruit.length()) {
-                longestFruit = getLong[i];
+        String longest = getLong[0];
+        for(int i = 0; i < getLong.length; i++){
+            if (longest.length() > getLong[i].length()) {
+                longest = getLong[i];
             }
         }
-        return longestFruit;
+        return longest;
     }
     static String search(Scanner scn, String[] search){
-        String find;
-        System.out.print("Search: ");
-        find = scn.next();
+        boolean isFound = false;
+        System.out.print("Search for item: ");
+        String find = scn.next();
         for(int i = 0; i < search.length; i++){
-            if(find.equalsIgnoreCase(search[i])){
-                System.out.println("Found "+ search[i]);
+            if (find.equalsIgnoreCase(search[i])) {
+                find = search[i];
+                isFound = true;
             }
-        }
-
+            if(!isFound){
+                System.out.println("Item not found");
+            }
+            System.out.println("Found: " + find);
+        } 
         return find;
     }
 
-    public static void main(String[] args) {
+    static int totalFruit(String[] total){
+        return total.length;
+    }
+
+    public static void main(String[] args) throws InterruptedException {
 
         try (Scanner scn = new Scanner(System.in)) {
             int options;
@@ -667,6 +674,17 @@ public class Main {
                             search(scn, fruits);
                         }
                         
+                    }
+                    case 5 ->{
+                        System.out.println("There are: "+totalFruit(fruits)+" fruits"); 
+                    }
+                    case 6->{
+                        System.out.print("Closing.");
+                        Thread.sleep(2500);
+                        System.out.print(".");
+                        Thread.sleep(1000);
+                        System.out.print(".");
+                        Thread.sleep(500);
                     }
                     default ->
                         System.out.println("Options does not exist");
