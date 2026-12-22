@@ -571,8 +571,7 @@ public class Main {
 
     }
 }*/
- /* User input array assignment */
-import java.util.InputMismatchException;
+ /* User input array assignment import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
@@ -614,7 +613,7 @@ public class Main {
     static String longestFruit(String[] getLong) {
         String longest = getLong[0];
         for(int i = 0; i < getLong.length; i++){
-            if (longest.length() > getLong[i].length()) {
+            if (longest.length() < getLong[i].length()) {
                 longest = getLong[i];
             }
         }
@@ -693,5 +692,52 @@ public class Main {
         } catch (InputMismatchException e) {
             System.out.println("Invalid options");
         }
+    }
+}
+ */
+ /* VARARGS with arrayLists
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Main {
+
+    static int addition(int... num) {
+        int total = 0;
+        for (int nums : num) {
+            total += nums;
+        }
+        return total;
+    }
+
+    static ArrayList<Integer> varargs(Scanner scn) {
+        int num;
+        ArrayList<Integer> numbers = new ArrayList<>();
+        do {
+            System.out.print("Addition: ");
+            num = scn.nextInt();
+            if (num == -1) {
+                System.out.println("Stopping");
+                break;
+            } else {
+                numbers.add(num);
+            }
+
+        } while (num != -1);
+
+        return numbers;
+    }
+
+    public static void main(String[] args) {
+        try (Scanner scn = new Scanner(System.in)) {
+            int[] numbers = varargs(scn).stream().mapToInt(Integer::intValue).toArray();
+            System.out.println("Ans: "+addition(numbers));
+        }
+
+    }
+} */
+/* 2d Arrays */
+public class Main{
+    public static void main(String[] args) {
+        
     }
 }
