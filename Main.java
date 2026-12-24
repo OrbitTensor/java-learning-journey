@@ -1,4 +1,5 @@
 
+
 /*import java.util.Scanner;
 
 public class Main{
@@ -735,9 +736,124 @@ public class Main {
 
     }
 } */
-/* 2d Arrays */
-public class Main{
+ /* 2d Arrays import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) throws InterruptedException {
+        char[][] board = {
+            {'*', '*', '*'},
+            {'*', '*', '*'},
+            {'*', '*', '*'}
+        };
+        try (Scanner scn = new Scanner(System.in)) {
+            int moves = 9;
+            for(char[] i : board){
+                System.out.println(i);
+            }
+            do {
+                System.out.println("Select a row: ");
+                int row = scn.nextInt();
+                System.out.println("Select a column: ");
+                int col = scn.nextInt();
+                System.out.println("Play X or O");
+                char select = scn.next().charAt(0);
+                select = board[row][col];
+                board[row][col] = select;
+                for(char[] play : board){
+                    for(char plays : play){
+                        System.out.print(plays+" ");
+                    }
+                    System.out.println();
+                }
+                Thread.sleep(1000);
+                board[row][col] = '*';
+                Thread.sleep(1000);
+                board[row][col] = select;
+
+                moves--;
+                System.out.println("Remaining " + moves + " moves");
+
+            } while (moves > 0);
+
+        }
+    }
+}*/
+ /* Quiz game import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Main {
+
     public static void main(String[] args) {
+        String[] questions = {
+            "What does HTML stand for?",
+            "Which language is primarily used for styling web pages?",
+            "What does API stand for?",
+            "Which data structure follows FIFO?",
+            "Which company developed Java?"
+        };
+
+        String[][] answers = {
+            {"HyperText Markup Language", "HighText Machine Language", "Hyper Transfer Markup Language"},
+            {"CSS", "JavaScript", "Python"},
+            {"Application Programming Interface", "Advanced Programming Integration", "Application Process Interaction"},
+            {"Stack", "Queue", "Tree"},
+            {"Oracle", "Microsoft", "Google"}
+        };
+        int[] currectAns = {0, 0, 0, 1, 0};
+        int[] options = new int[5];
+        int total = 50;
+
+        try (Scanner scn = new Scanner(System.in)) {
+            for (int i = 0; i < questions.length; i++) {
+                System.out.println(questions[i]);
+                for (int j = 0; j < answers[i].length; j++) {
+                    System.out.println(j+1 + ":" + answers[i][j]);
+                }
+                options[i] = scn.nextInt();
+                if(!answers[i][options[i]-1].equals(answers[i][currectAns[i]])){
+                    total-=10;
+                }
+
+            }
+            System.out.printf("Score: %d/50", total);
+        } catch(InputMismatchException e){
+            System.out.println("Enter a valid answer");
+        }
         
+    }
+}*/
+/* Rock pper scissors */
+import java.util.Random;
+import java.util.Scanner;
+
+public class Main{
+    static String[] playGame = {"Rock", "Paper", "Scissor"};
+
+    public static void main(String[] args) {    
+        String option;        
+        Random rand = new Random();
+        int chances = 3;
+
+
+        try(Scanner scn = new Scanner(System.in)){
+            do {        
+                int index = rand.nextInt(playGame.length);
+                String generated = playGame[index];
+                System.out.print("Pick rock, paper or scissors: ");
+                option = scn.nextLine();
+                if(option.equalsIgnoreCase(generated)){
+                    System.out.println("You guessed right");
+                } else {
+                    System.out.println("No it's: " + generated);
+                }
+                chances--;
+                if(chances == 0){
+                    break;
+                }
+
+                
+            } while (option.equals("rock") || option.equalsIgnoreCase("paper") || option.equalsIgnoreCase("scissors"));
+        }
     }
 }
